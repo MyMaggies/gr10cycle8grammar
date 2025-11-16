@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conjunction Master - Lesson 5</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .score-item {
+            background: #4CAF50;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .score-item.incorrect {
+            background: #f44336;
+        }
+
+        .score-item.progress {
+            background: #2196F3;
+        }
+
+        .activity-selector {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .activity-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .activity-tab {
+            background: #f0f0f0;
+            color: #667eea;
+            border: 3px solid #667eea;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .activity-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .activity-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .activity-content {
+            display: none;
+        }
+
+        .activity-content.active {
+            display: block;
+        }
+
+        .conjunction-bank {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .conjunction-bank h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .conjunction-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .conjunction-type {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .conjunction-type h3 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .conjunction-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .conjunction-tag {
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .exercises {
+            display: grid;
+            gap: 20px;
+        }
+
+        .exercise-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .exercise-card.answered-correct {
+            border: 3px solid #4CAF50;
+        }
+
+        .exercise-card.answered-incorrect {
+            border: 3px solid #f44336;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .sentence {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .blank-space {
+            display: inline-block;
+            min-width: 150px;
+            padding: 8px 15px;
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            background: #f0f4ff;
+            text-align: center;
+            font-weight: bold;
+            color: #667eea;
+            transition: all 0.3s ease;
+        }
+
+        .blank-space.correct {
+            background: #c8e6c9;
+            border-color: #4CAF50;
+            color: #1b5e20;
+            animation: success 0.5s ease;
+        }
+
+        .blank-space.incorrect {
+            background: #ffcdd2;
+            border-color: #f44336;
+            color: #c62828;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes success {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .option-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .option-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: #ccc;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+            animation: slideIn 0.3s ease;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #4CAF50;
+        }
+
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f44336;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hint {
+            background: #fff9c4;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.95em;
+            color: #856404;
+            border-left: 4px solid #fbc02d;
+        }
+
+        .error-card {
+            background: #fff3cd;
+            border: 3px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .error-sentence {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .wrong-word {
+            background: #ffcdd2;
+            padding: 3px 8px;
+            border-radius: 4px;
+            border-bottom: 3px solid #f44336;
+            font-weight: bold;
+        }
+
+        .combine-card {
+            background: #e3f2fd;
+            border: 3px solid #2196F3;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .sentences-to-combine {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .sentence-item {
+            padding: 8px;
+            border-left: 3px solid #2196F3;
+            margin-bottom: 8px;
+            padding-left: 12px;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 12px;
+            border: 3px solid #667eea;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            margin-top: 10px;
+        }
+
+        .submit-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #45a049;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .comma-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 3px solid #ff9800;
+        }
+
+        .comma-sentence {
+            font-size: 1.1em;
+            line-height: 2;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .comma-word {
+            display: inline-block;
+            padding: 3px 5px;
+            margin: 0 2px;
+            border-radius: 3px;
+            transition: all 0.2s ease;
+        }
+
+        .comma-word:hover {
+            background: #fff9c4;
+        }
+
+        .comma-word.has-comma::after {
+            content: ',';
+            color: #ff9800;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: white;
+            color: #667eea;
+            border: 3px solid #667eea;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .sentence {
+                font-size: 1em;
+            }
+            
+            .conjunction-types {
+                grid-template-columns: 1fr;
+            }
+
+            .activity-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔗 Conjunction Master</h1>
+            <p class="subtitle">5 Different Activities to Master Conjunctions!</p>
+            <div class="score-board">
+                <div class="score-item">✓ Correct: <span id="correctCount">0</span></div>
+                <div class="score-item incorrect">✗ Incorrect: <span id="incorrectCount">0</span></div>
+                <div class="score-item progress">Progress: <span id="progress">0</span>/<span id="total">0</span></div>
+            </div>
+        </div>
+
+
+
+        <div class="conjunction-bank">
+            <h2>📚 Conjunction Reference Guide (FANBOYS + More)</h2>
+            <div class="conjunction-types">
+                <div class="conjunction-type">
+                    <h3>Coordinating (FANBOYS)</h3>
+                    <div class="conjunction-list">
+                        <span class="conjunction-tag">for</span>
+                        <span class="conjunction-tag">and</span>
+                        <span class="conjunction-tag">nor</span>
+                        <span class="conjunction-tag">but</span>
+                        <span class="conjunction-tag">or</span>
+                        <span class="conjunction-tag">yet</span>
+                        <span class="conjunction-tag">so</span>
+                    </div>
+                </div>
+                <div class="conjunction-type">
+                    <h3>Subordinating</h3>
+                    <div class="conjunction-list">
+                        <span class="conjunction-tag">because</span>
+                        <span class="conjunction-tag">since</span>
+                        <span class="conjunction-tag">when</span>
+                        <span class="conjunction-tag">while</span>
+                        <span class="conjunction-tag">before</span>
+                        <span class="conjunction-tag">after</span>
+                        <span class="conjunction-tag">until</span>
+                        <span class="conjunction-tag">unless</span>
+                        <span class="conjunction-tag">if</span>
+                        <span class="conjunction-tag">although</span>
+                        <span class="conjunction-tag">though</span>
+                    </div>
+                </div>
+                <div class="conjunction-type">
+                    <h3>Correlative (Pairs)</h3>
+                    <div class="conjunction-list">
+                        <span class="conjunction-tag">either...or</span>
+                        <span class="conjunction-tag">neither...nor</span>
+                        <span class="conjunction-tag">both...and</span>
+                        <span class="conjunction-tag">not only...but also</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="exercises" id="exerciseContainer"></div>
+
+        <div class="controls">
+            <button class="control-btn" id="resetBtn">↻ Reset Current Activity</button>
+        </div>
+    </div>
+
+    <script>
+        let correctCount = 0;
+        let incorrectCount = 0;
+        let progressCount = 0;
+
+        // Fill in the Blanks exercises
+        const fillBlankExercises = [
+            {
+                sentence: "_____ he is busy, he spends time with his family.",
+                options: ["Although", "Because", "If", "When"],
+                answer: "Although",
+                hint: "Shows contrast - despite being busy."
+            },
+            {
+                sentence: "She is _____ intelligent _____ hard working.",
+                options: ["both...and", "either...or", "neither...nor", "not only...but also"],
+                answer: "both...and",
+                hint: "Connects two positive qualities."
+            },
+            {
+                sentence: "Rania will play today _____ she gets a chance.",
+                options: ["if", "unless", "when", "because"],
+                answer: "if",
+                hint: "Shows a condition."
+            },
+            {
+                sentence: "You can't succeed _____ you work hard.",
+                options: ["if", "unless", "when", "because"],
+                answer: "unless",
+                hint: "Means 'if not'."
+            },
+            {
+                sentence: "We must reach there _____ anyone else.",
+                options: ["before", "after", "when", "while"],
+                answer: "before",
+                hint: "Shows we need to arrive earlier."
+            },
+            {
+                sentence: "Sam is _____ a fool _____ stupid.",
+                options: ["neither...nor", "either...or", "both...and", "not only...but also"],
+                answer: "neither...nor",
+                hint: "Negates both descriptions."
+            },
+            {
+                sentence: "I fell asleep _____ I was watching TV.",
+                options: ["while", "when", "before", "after"],
+                answer: "while",
+                hint: "Two things happening at the same time."
+            },
+            {
+                sentence: "He is _____ intelligent _____ hard working.",
+                options: ["not only...but also", "either...or", "neither...nor", "both...and"],
+                answer: "not only...but also",
+                hint: "Emphasizes both qualities."
+            },
+            {
+                sentence: "Samuel was eating food _____ the postman arrived.",
+                options: ["when", "while", "before", "after"],
+                answer: "when",
+                hint: "Shows the postman arrived during eating."
+            },
+            {
+                sentence: "I was very angry, _____ I didn't argue.",
+                options: ["but", "so", "and", "or"],
+                answer: "but",
+                hint: "Shows contrast."
+            }
+        ];
+
+        const totalQuestions = fillBlankExercises.length;
+
+        function renderFillBlanks() {
+            const container = document.getElementById('exerciseContainer');
+            container.innerHTML = '';
+            document.getElementById('total').textContent = totalQuestions;
+
+            fillBlankExercises.forEach((exercise, index) => {
+                const card = document.createElement('div');
+                card.className = 'exercise-card';
+                card.id = `exercise-${index}`;
+
+                const parts = exercise.sentence.split('_____');
+                let sentenceHTML = `<span class="question-number">${index + 1}</span>`;
+                
+                if (parts.length === 2) {
+                    sentenceHTML += `<div class="sentence">${parts[0]}<span class="blank-space" id="blank-${index}">[Choose]</span>${parts[1]}</div>`;
+                } else if (parts.length === 3) {
+                    sentenceHTML += `<div class="sentence">${parts[0]}<span class="blank-space" id="blank-${index}">[Choose]</span>${parts[1]}<span class="blank-space" id="blank2-${index}"></span>${parts[2]}</div>`;
+                }
+
+                const optionsHTML = `
+                    <div class="options" id="options-${index}">
+                        ${exercise.options.map(opt => 
+                            `<button class="option-btn" onclick="checkFillBlank(${index}, '${opt}')">${opt}</button>`
+                        ).join('')}
+                    </div>
+                `;
+
+                const hintHTML = `<div class="hint">💡 Hint: ${exercise.hint}</div>`;
+                const feedbackHTML = `<div class="feedback" id="feedback-${index}"></div>`;
+
+                card.innerHTML = sentenceHTML + optionsHTML + hintHTML + feedbackHTML;
+                container.appendChild(card);
+            });
+        }
+
+        function checkFillBlank(index, answer) {
+            const exercise = fillBlankExercises[index];
+            const blank = document.getElementById(`blank-${index}`);
+            const blank2 = document.getElementById(`blank2-${index}`);
+            const feedback = document.getElementById(`feedback-${index}`);
+            const card = document.getElementById(`exercise-${index}`);
+            const optionButtons = document.querySelectorAll(`#options-${index} button`);
+
+            // Fill in the blank
+            if (answer.includes('...')) {
+                const parts = answer.split('...');
+                blank.textContent = parts[0];
+                if (blank2) blank2.textContent = parts[1];
+            } else {
+                blank.textContent = answer;
+            }
+
+            // Check answer immediately
+            if (answer === exercise.answer) {
+                // Correct!
+                correctCount++;
+                blank.classList.add('correct');
+                if (blank2) blank2.classList.add('correct');
+                feedback.className = 'feedback show correct';
+                feedback.textContent = '✓ Correct! Excellent work!';
+                card.classList.add('answered-correct');
+                
+                // Disable buttons
+                optionButtons.forEach(btn => btn.disabled = true);
+                
+                progressCount++;
+                updateScoreboard();
+            } else {
+                // Incorrect
+                incorrectCount++;
+                blank.classList.add('incorrect');
+                if (blank2) blank2.classList.add('incorrect');
+                feedback.className = 'feedback show incorrect';
+                feedback.textContent = `✗ Incorrect. The correct answer is: ${exercise.answer}. Try again!`;
+                card.classList.add('answered-incorrect');
+                
+                updateScoreboard();
+                
+                // Allow retry - reset after 2 seconds
+                setTimeout(() => {
+                    blank.textContent = '[Choose]';
+                    if (blank2) blank2.textContent = '';
+                    blank.classList.remove('incorrect');
+                    if (blank2) blank2.classList.remove('incorrect');
+                    feedback.classList.remove('show');
+                    card.classList.remove('answered-incorrect');
+                }, 2000);
+            }
+        }
+
+        function updateScoreboard() {
+            document.getElementById('correctCount').textContent = correctCount;
+            document.getElementById('incorrectCount').textContent = incorrectCount;
+            document.getElementById('progress').textContent = progressCount;
+        }
+
+        function resetActivity() {
+            correctCount = 0;
+            incorrectCount = 0;
+            progressCount = 0;
+            updateScoreboard();
+            renderFillBlanks();
+        }
+
+        document.getElementById('resetBtn').addEventListener('click', resetActivity);
+
+        // Initialize
+        renderFillBlanks();
+    </script>
+</body>
+</html>
